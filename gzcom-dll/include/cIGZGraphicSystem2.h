@@ -31,16 +31,32 @@ class cRZRect;
 
 static const uint32_t GZIID_cIGZGraphicSystem2 = 0xC47B747C;
 
+// The driver classes the graphic system creates when GZGraphic2.ini has no
+// Graphics Drivers section, named after the DLLs in the game's built-in list.
+// Every one of them is created, so each class always has a driver, and a
+// plugin can replace one by serving its class ID at a higher version.
+static const uint32_t GZCLSID_SimGLDx7 = 0xBADB6906; // DirectX 7
+static const uint32_t GZCLSID_SimGLRef = 0xC4554841; // OpenGL
+static const uint32_t GZCLSID_SimGLSoft = 0x7ACA35C6; // Software
+
 class cIGZGraphicSystem2 : public cIGZUnknown
 {
 public:
 	virtual cIGZGDriver* GetGDriver() = 0;
 	virtual uint32_t GetGDriverCount() const = 0;
 	virtual cIGZGDriver* GetGDriverByIndex(uint32_t) const = 0;
-	virtual cIGZGDriver* GetGDriverByID(uint32_t) const = 0;
+	virtual cIGZGDriver* GetGDriverByID(uint32_t driverClassID) const = 0;
 	virtual void SetGDriver(cIGZGDriver*) = 0;
 
-	virtual void SetDefaultDriverClassID(uint32_t) = 0;
+	/**
+	 * @brief Sets the class of the driver to start
+	 *
+	 * Has to be called before the graphic system starts its drivers. Without
+	 * a class set, it reads Current Graphics Driver from GZGraphic2.ini, else
+	 * it starts DirectX. A class with no working driver falls back to Software,
+	 * not to another driver.
+	 */
+	virtual void SetDefaultDriverClassID(uint32_t driverClassID) = 0;
 	virtual void SetDriverSettingsIniFilePath(cIGZString const&) = 0;
 
 	virtual bool IsScreenSettingAvailable(cGZDisplayMetrics const&, uint32_t) = 0;
