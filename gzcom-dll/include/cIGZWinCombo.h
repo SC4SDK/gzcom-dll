@@ -85,8 +85,23 @@ public:
 	virtual bool RemoveString(cIGZString const&) = 0;
 	virtual bool RemoveString(int32_t) = 0;
 	virtual void RemoveAllStrings() = 0;
-	virtual bool InsertString(cIGZString const&, int32_t) = 0;
 
+	/**
+	 * @brief Inserts a string in front of the one at an index
+	 *
+	 * An index equal to the string count appends the string, and -1 fails.
+	 *
+	 * The dropdown list draws a string that starts with #RRGGBB in that color,
+	 * without the code. A disabled list still hides the code but ignores the
+	 * color. ## stands for a single #.
+	 */
+	virtual bool InsertString(cIGZString const&, int32_t index) = 0;
+
+	/**
+	 * @brief Selects the string at an index
+	 * @param sendChangedNotification True to send the SelectionChanged command,
+	 * which is not sent otherwise.
+	 */
 	virtual bool SetSelection(int32_t index, bool sendChangedNotification) = 0;
 	virtual int32_t GetSelection() const = 0;
 	virtual bool GetSelection(int32_t&, cIGZString&) const = 0;
