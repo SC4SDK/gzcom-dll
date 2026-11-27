@@ -38,7 +38,16 @@ class cRZCOMDllDirector;
 class cIGZCOMDirector : public cIGZUnknown
 {
 	public:
-		typedef void(*ClassObjectEnumerationCallback)(uint32_t clsid, uint32_t reserved, void* pContext);
+		/**
+		 * @brief Receives each class ID a director serves and the version it claims it at
+		 *
+		 * When more than one director serves a class ID, the game keeps the one that
+		 * claimed it at the highest version. A claim replaces an earlier one only when
+		 * its version is higher, compared unsigned, so a tie keeps the first claim. The
+		 * game's own drivers are claimed at version 0, so a plugin replacing one has to
+		 * claim it at a higher version.
+		 */
+		typedef void(*ClassObjectEnumerationCallback)(uint32_t clsid, uint32_t version, void* pContext);
 
 		/**
 		 * @brief Initializes the director with the given parameters
@@ -57,6 +66,10 @@ class cIGZCOMDirector : public cIGZUnknown
 
 		/**
 		 * @brief Iterates over the director's class objects with the callback
+		 *
+		 * The game calls this right after InitializeCOM, before OnStart, so any
+		 * version decided at run time has to be known by then.
+		 *
 		 * @param pCallback The function to use when iterating over class IDs
 		 * @param pContext Arbitrary data to pass as a void pointer
 		 */

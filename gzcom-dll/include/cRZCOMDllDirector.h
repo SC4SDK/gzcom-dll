@@ -86,8 +86,14 @@ class cRZCOMDllDirector : public cIGZCOMDirector, public cIGZFrameWorkHooks
 			kGZIID_cIGZCOMDirector = 0xA21EE941
 		};
 
-		void AddCls(uint32_t clsid, FactoryFunctionPtr1 pff1);
-		void AddCls(uint32_t clsid, FactoryFunctionPtr2 pff2);
+		/**
+		 * @brief Registers a class this director serves
+		 * @param version The version the class is claimed at. A class the game or another
+		 * plugin also serves needs a higher version than theirs to win.
+		 * @see cIGZCOMDirector::ClassObjectEnumerationCallback
+		 */
+		void AddCls(uint32_t clsid, FactoryFunctionPtr1 pff1, uint32_t version = 0);
+		void AddCls(uint32_t clsid, FactoryFunctionPtr2 pff2, uint32_t version = 0);
 
 	protected:
 		uint32_t mnRefCount;
@@ -104,6 +110,9 @@ class cRZCOMDllDirector : public cIGZCOMDirector, public cIGZFrameWorkHooks
 		typedef std::unordered_map<ClassObjectID, FactoryFuncRecord> ClassObjectMap;
 
 		ClassObjectMap mClassObjectMap;
+
+		typedef std::unordered_map<ClassObjectID, uint32_t> ClassObjectVersionMap;
+		ClassObjectVersionMap mClassObjectVersionMap;
 };
 
 cRZCOMDllDirector* RZGetCOMDllDirector();
