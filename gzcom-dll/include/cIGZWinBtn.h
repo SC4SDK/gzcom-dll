@@ -52,13 +52,21 @@ public:
 	{
 		// All commands are received through a window procedure
 		// "Command" message, see tWinProcMessageTypes in cIGZWin.h.
-		// Both messages put the button command type in data1 with
+		// Every message puts the button command type in data1 with
 		// the button id in data2.
 
 		enum eBtnWinProcCommands : uint32_t
 		{
+			// Clicked. data3 is the button's state.
 			Activated = 0x287259f6,
 			RightClicked = 0x287259f0,
+			// The button has a new state, which data3 holds. ToggleOn
+			// and ToggleOff send it too.
+			StateChanged = 0x287259f7,
+			// data3 is 1 when the button is pressed and 0 when it is let go.
+			PressedChanged = 0x287259f8,
+			// data3 is 1 when the pointer enters the button and 0 when it leaves.
+			HoverChanged = 0x287259f9,
 		};
 	};
 
