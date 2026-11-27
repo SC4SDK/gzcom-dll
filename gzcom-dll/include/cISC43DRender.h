@@ -50,7 +50,8 @@ class cISC43DRender : public cIGZUnknown
 		virtual bool SetGDriver(cIGZGDriver*) = 0;
 
 		virtual intptr_t GetViewUtilities(void) = 0;
-		virtual cISC4LightingManager GetLightingManager(void) = 0;
+		// Returns the renderer's own lighting manager, without adding a reference.
+		virtual cISC4LightingManager* GetLightingManager(void) = 0;
 		virtual intptr_t GetDrawContext(void) = 0;
 
 		virtual bool GetViewportSize(uint32_t& nX, uint32_t& nZ) = 0;
