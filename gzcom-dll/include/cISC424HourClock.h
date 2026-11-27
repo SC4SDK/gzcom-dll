@@ -4,6 +4,7 @@
  * cISC424HourClock.h
  *
  * Copyright (C) 2016 Nelson Gomez
+ * Copyright (C) 2026 Nicholas Hayes
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -25,11 +26,18 @@
 class cISC424HourClock : public cIGZUnknown
 {
 	public:
+		enum class EVisualTimeMode : int32_t
+		{
+			DayAndNightCycle = 0,
+			DayOnly = 1,
+			NightOnly = 2
+		};
+
 		virtual bool Init(void) = 0;
 		virtual bool Shutdown(void) = 0;
 
-		virtual int32_t SetVisualTimeMode(int32_t nTimeMode) = 0;
-		virtual int32_t GetVisualTimeMode(void) = 0;
+		virtual void SetVisualTimeMode(EVisualTimeMode nTimeMode) = 0;
+		virtual EVisualTimeMode GetVisualTimeMode(void) const = 0;
 
 		virtual void GetTimePercentage(float& fPercentageOut) = 0;
 		virtual int32_t SetTimePercentage(float& fPercentage) = 0;
