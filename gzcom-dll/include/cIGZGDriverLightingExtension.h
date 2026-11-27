@@ -1,0 +1,45 @@
+/*
+ * gzcom-dll - an open-source DLL Plugin SDK for SimCity 4
+ *
+ * cIGZGDriverLightingExtension.h
+ *
+ * Copyright (C) 2025  Nelson Gomez (nsgomez) <nelson@ngomez.me>
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation, under
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, see <https://www.gnu.org/licenses/>.
+ */
+
+#pragma once
+#include "cIGZUnknown.h"
+
+static const uint32_t GZIID_cIGZGDriverLightingExtension = 0x87e2b87d;
+
+/**
+ * A graphics extension for lighting support and multiple light sources.
+ *
+ * Not implemented by the software renderer, but practically every hardware
+ * accelerated API will support this through the fixed pipeline or shaders.
+ */
+class cIGZGDriverLightingExtension : public cIGZUnknown
+{
+public:
+	virtual void EnableLighting(bool enabled) = 0;
+	virtual void EnableLight(uint32_t light, bool enabled) = 0;
+	virtual void LightModelAmbient(float r, float g, float b, float a) = 0;
+	virtual void LightColor(uint32_t light, uint32_t type, float const* color) = 0;
+	virtual void LightColor(uint32_t light, float const* ambient, float const* diffuse, float const* specular) = 0;
+	virtual void LightPosition(uint32_t light, float const* position) = 0;
+	virtual void LightDirection(uint32_t light, float const* direction) = 0;
+	virtual void MaterialColor(uint32_t type, float const* color) = 0;
+	virtual void MaterialColor(float const* ambient, float const* diffuse, float const* specular, float const* emission, float shininess) = 0;
+};

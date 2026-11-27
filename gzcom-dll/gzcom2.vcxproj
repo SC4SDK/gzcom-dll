@@ -76,6 +76,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="include\cGDCombiner.h" />
     <ClInclude Include="include\cGZAllocatorServiceSTLAllocator.h" />
     <ClInclude Include="include\cGZCOMLibrary.h" />
     <ClInclude Include="include\cGZDisplayMetrics.h" />
@@ -116,10 +117,14 @@
     <ClInclude Include="include\cIGZFrameWork.h" />
     <ClInclude Include="include\cIGZFrameWorkHooks.h" />
     <ClInclude Include="include\cIGZFrameWorkW32.h" />
+    <ClInclude Include="include\cIGZGBufferRegionExtension.h" />
     <ClInclude Include="include\cIGZGDriver.h" />
+    <ClInclude Include="include\cIGZGDriverLightingExtension.h" />
+    <ClInclude Include="include\cIGZGDriverVertexBufferExtension.h" />
     <ClInclude Include="include\cIGZGimexFactory.h" />
     <ClInclude Include="include\cIGZGraphicSystem.h" />
     <ClInclude Include="include\cIGZGraphicSystem2.h" />
+    <ClInclude Include="include\cIGZGSnapshotExtension.h" />
     <ClInclude Include="include\cIGZIStream.h" />
     <ClInclude Include="include\cIGZKeyboard.h" />
     <ClInclude Include="include\cIGZKeyMessage.h" />
