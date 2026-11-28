@@ -42,7 +42,8 @@ cRZCOMDllDirector::cRZCOMDllDirector(void)
 	  mpCOM(nullptr),
 	  mpFrameWork(nullptr),
 	  mChildDirectorArray(),
-	  mClassObjectMap()
+	  mClassObjectMap(),
+	  mClassObjectVersionMap()
 {
 	// Empty
 }
@@ -163,7 +164,12 @@ void cRZCOMDllDirector::EnumClassObjects(ClassObjectEnumerationCallback pCallbac
 
 	for (ClassObjectMap::iterator it2(mClassObjectMap.begin()); it2 != mClassObjectMap.end(); ++it2) {
 		const uint32_t classID = (*it2).first;
-		pCallback(classID, 0, pContext);
+
+		// A class put in the map without AddCls has no version and claims at 0
+		const ClassObjectVersionMap::const_iterator itVersion = mClassObjectVersionMap.find(classID);
+		const uint32_t version = itVersion != mClassObjectVersionMap.end() ? (*itVersion).second : 0;
+
+		pCallback(classID, version, pContext);
 	}
 }
 
@@ -201,18 +207,20 @@ uint32_t cRZCOMDllDirector::GetHeapAllocatedSize(void) {
 	return 0;
 }
 
-void cRZCOMDllDirector::AddCls(uint32_t clsid, cRZCOMDllDirector::FactoryFunctionPtr1 pff1) {
+void cRZCOMDllDirector::AddCls(uint32_t clsid, cRZCOMDllDirector::FactoryFunctionPtr1 pff1, uint32_t version) {
 	assert(mClassObjectMap.find(clsid) == mClassObjectMap.end());
 
 	const ClassObjectMap::value_type entry(clsid, FactoryFuncRecord(DummyFunctionPtr(pff1), kFactorFunctionType1));
 	mClassObjectMap.insert(entry);
+	mClassObjectVersionMap[clsid] = version;
 }
 
-void cRZCOMDllDirector::AddCls(uint32_t clsid, cRZCOMDllDirector::FactoryFunctionPtr2 pff2) {
+void cRZCOMDllDirector::AddCls(uint32_t clsid, cRZCOMDllDirector::FactoryFunctionPtr2 pff2, uint32_t version) {
 	assert(mClassObjectMap.find(clsid) == mClassObjectMap.end());
 
 	const ClassObjectMap::value_type entry(clsid, FactoryFuncRecord(DummyFunctionPtr(pff2), kFactorFunctionType2));
 	mClassObjectMap.insert(entry);
+	mClassObjectVersionMap[clsid] = version;
 }
 
 cIGZCOM* cRZCOMDllDirector::GZCOM() {
