@@ -38,7 +38,12 @@ class cISC4Nation : public cIGZUnknown
 
 		virtual int32_t GetActiveRegionIndex(void) const = 0;
 		virtual cISC4Region* GetActiveRegion(void) const = 0;
-		virtual void SetActiveRegion(cISC4Region* pRegion) = 0;
+		/**
+		 * @brief Makes the region at an index the active one
+		 * @param nIndex The region's index, in the same order GetRegion and
+		 * GetActiveRegionIndex use. It is not range checked.
+		 */
+		virtual void SetActiveRegion(int32_t nIndex) = 0;
 
 		virtual bool GetIndexOfCurrentRegionSettingInPreferences(int32_t& nIndexOut) = 0;
 
