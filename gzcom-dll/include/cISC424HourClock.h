@@ -46,7 +46,7 @@ class cISC424HourClock : public cIGZUnknown
 		virtual EVisualTimeMode GetVisualTimeMode(void) const = 0;
 
 		virtual void GetTimePercentage(float& fPercentageOut) = 0;
-		virtual int32_t SetTimePercentage(float& fPercentage) = 0;
+		virtual void SetTimePercentage(float const& fPercentage) = 0;
 		virtual void GetVisualTimePercentage(float& fPercentageOut) = 0;
 		
 		virtual uint32_t GetHour(void) = 0;
@@ -54,11 +54,11 @@ class cISC424HourClock : public cIGZUnknown
 		virtual uint32_t GetVisualHour(void) = 0;
 		
 		virtual uint32_t GetMinute(void) = 0;
-		virtual uint32_t SetMinute(uint32_t dwMinute) = 0;
+		virtual void SetMinute(uint32_t dwMinute) = 0;
 		virtual uint32_t GetVisualMinute(void) = 0;
 
 		virtual uint32_t GetSeconds(void) = 0;
-		virtual uint32_t SetSeconds(uint32_t dwSeconds) = 0;
+		virtual void SetSeconds(uint32_t dwSeconds) = 0;
 		virtual uint32_t GetVisualSeconds(void) = 0;
 
 		virtual uint32_t GetEventHour(EventHour eventHour) const = 0;
