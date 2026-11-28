@@ -26,6 +26,12 @@
 class cISC424HourClock : public cIGZUnknown
 {
 	public:
+		enum class EventHour : int32_t
+		{
+			NightBegin = 0,
+			NightEnd = 1
+		};
+
 		enum class EVisualTimeMode : int32_t
 		{
 			DayAndNightCycle = 0,
@@ -55,7 +61,7 @@ class cISC424HourClock : public cIGZUnknown
 		virtual uint32_t SetSeconds(uint32_t dwSeconds) = 0;
 		virtual uint32_t GetVisualSeconds(void) = 0;
 
-		virtual uint32_t GetEventHour(bool bUnknown) = 0;
+		virtual uint32_t GetEventHour(EventHour eventHour) const = 0;
 		
 		virtual uint32_t GetTimeMagnification(float& fMagnificationOut) = 0;
 		virtual uint32_t SetTimeMagnification(float fMagnification) = 0;
