@@ -74,10 +74,9 @@ class cISC4App : public cIGZUnknown
 		 * @brief Writes the preferences to SimCity 4.cfg
 		 *
 		 * The game calls it at quit, when the Graphic Options are accepted and
-		 * on a first start. The return value is not a result: the function
-		 * ends on a Release call and returns whatever that left.
+		 * on a first start.
 		 */
-		virtual bool SavePreferences(void) = 0;
+		virtual void SavePreferences(void) = 0;
 		virtual bool EnableFullGamePauseOnAppFocusLoss(bool bEnable) = 0;
 
 		/**
