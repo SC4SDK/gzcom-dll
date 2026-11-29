@@ -37,9 +37,38 @@ public:
 		Vertical = 2
 	};
 
+	struct tSliderWinProcCommands
+	{
+		// Received through a window procedure "Command" message, see
+		// tWinProcMessageTypes in cIGZWin.h, with the slider command type
+		// in data1 and the slider id in data2. Neither carries the value,
+		// which GetValue gives.
+
+		enum eSliderWinProcCommands : uint32_t
+		{
+			// The thumb moved, while it is dragged or as it slides to a step.
+			Moved = 0x887113a3,
+			// The thumb was let go.
+			Released = 0x887113a4,
+		};
+	};
+
 	virtual cIGZWin* AsIGZWin() = 0;
 
+	/**
+	 * @brief Returns the thumb's position rounded to the nearest value
+	 *
+	 * A click or a drag can leave the thumb between two values.
+	 */
 	virtual int32_t GetValue() const = 0;
+
+	/**
+	 * @brief Moves the thumb to a value
+	 *
+	 * Does nothing when the value is unchanged, or while the slider is
+	 * still sending its Moved command, so a window procedure cannot use it
+	 * to snap the thumb as it is dragged.
+	 */
 	virtual bool SetValue(int32_t value) = 0;
 
 	virtual void SetMinimumValue(int32_t value) = 0;
