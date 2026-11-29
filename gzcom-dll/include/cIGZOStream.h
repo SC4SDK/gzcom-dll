@@ -24,6 +24,7 @@
 
 class cIGZSerializable;
 class cIGZString;
+class cIGZVariant;
 
 /**
  * @brief An output type of generic I/O stream
