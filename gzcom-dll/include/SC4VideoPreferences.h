@@ -22,9 +22,20 @@
 #pragma once
 #include <cstdint>
 
+/**
+ * @brief The Graphic Options settings, saved in SimCity 4.cfg
+ *
+ * The levels use the graphics rules' own numbers, 1 Low, 2 Medium and
+ * 3 High, and the switches are 0 and 1.
+ *
+ * @see cISC4App::ApplyVideoPreferences
+ */
 class SC4VideoPreferences
 {
 public:
+	// Nonzero makes the next start a first start, which fills these preferences
+	// from the graphics rules; the rules get it as prefsFirstTime. That start
+	// then stores the rules' day and night pick here, 0 for on and 1 for off.
 	uint8_t field0_0x0;                // 0x0
 	uint8_t visualEffects;             // 0x1
 	uint8_t carsAnsSims;               // 0x2
@@ -32,7 +43,12 @@ public:
 	uint8_t textureQuality;            // 0x4
 	uint8_t bAtmosphericEffects;       // 0x5
 	uint8_t bWaterEffects;             // 0x6
+	// A start without the -d launch option asks for the Software driver at 0 and
+	// for DirectX at 1, and for no driver at any other value. -d stores the
+	// driver it names: 0, 1, or 0xFF for any other. The game sets it to 1 once a
+	// driver other than Software has started.
 	uint8_t driverType;                // 0x7
+	// 1 for the color cursor.
 	uint8_t cursorType;                // 0x8
 	uint8_t bTranslucency;             // 0x9
 	uint8_t cityDetail;                // 0xa

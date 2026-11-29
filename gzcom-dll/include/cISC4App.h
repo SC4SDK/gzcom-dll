@@ -70,10 +70,34 @@ class cISC4App : public cIGZUnknown
 		virtual bool SaveCity(bool bFastSave) = 0;
 		virtual bool SaveCity(cIGZString const& szSaveFilePath, bool bFastSave) = 0;
 
+		/**
+		 * @brief Writes the preferences to SimCity 4.cfg
+		 *
+		 * The game calls it at quit, when the Graphic Options are accepted and
+		 * on a first start. The return value is not a result: the function
+		 * ends on a Release call and returns whatever that left.
+		 */
 		virtual bool SavePreferences(void) = 0;
 		virtual bool EnableFullGamePauseOnAppFocusLoss(bool bEnable) = 0;
 
+		/**
+		 * @brief Applies the video preferences' levels through the graphics rules
+		 *
+		 * Applies the option groups 0 to 10 and 15, then broadcasts message
+		 * 0xC9F775BB. The day and night (13) and building variety (14) groups are
+		 * not applied here. When the Graphic Options are accepted, the window
+		 * saves the preferences, calls this and posts message 0x231BBF91, whose
+		 * listeners refresh what the preferences change, the clouds among them.
+		 */
 		virtual bool ApplyVideoPreferences(SC4VideoPreferences const& sPreferences) = 0;
+
+		/**
+		 * @brief Fills in the levels the graphics rules picked for this machine
+		 *
+		 * Reads back the same option groups ApplyVideoPreferences applies, and
+		 * turns the screen size picks 0 to 3 into 800x600, 1024x768, 1280x1024
+		 * or 1600x1200 and the depth picks 0 and 1 into 16 and 32 bits.
+		 */
 		virtual bool GetAutoVideoPreferences(SC4VideoPreferences& pPreferencesOut) = 0;
 
 		virtual bool GetDebugFunctionalityEnabled(void) = 0;
@@ -91,6 +115,8 @@ class cISC4App : public cIGZUnknown
 		virtual bool GetAppIniFileName(cIGZString& szPathOut) = 0;
 		virtual bool GetAppIniFilePath(cIGZString& szPathOut) = 0;
 		virtual bool GetAppPreferencesFileName(cIGZString& szPathOut) = 0;
+		// Called from a director's OnStart, this fills in the right path but
+		// returns false.
 		virtual bool GetAppPreferencesFilePath(cIGZString& szPathOut) = 0;
 
 		virtual cISC4FeatureManager* GetFeatureManager(void) = 0;

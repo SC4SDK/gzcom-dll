@@ -49,6 +49,11 @@
  *      BuildingLoaderSpeed, BackingStoreMaxZoomTerrain,
  *      BackingStoreMaxZoomFlora, BackingStoreMaxZoomBuildingsProps,
  *      BackingStoreMaxZoomAll
+ *
+ * The graphics rules set these properties. A property ID is an index into
+ * the bool, int or float table, which held 38, 24 and 15 properties in
+ * version 641. The *PropertyIDFromName lookups ignore case and return -1
+ * for an unknown name, and the setters do not check the ID.
  */
 class cISC4RenderProperties : public cIGZUnknown
 {
