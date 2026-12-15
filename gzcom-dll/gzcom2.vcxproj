@@ -153,6 +153,7 @@
     <ClInclude Include="include\cIGZPersistResourceKeyList.h" />
     <ClInclude Include="include\cIGZPersistResourceManager.h" />
     <ClInclude Include="include\cIGZRadio.h" />
+    <ClInclude Include="include\cIGZRadioStation.h" />
     <ClInclude Include="include\cIGZRegistry.h" />
     <ClInclude Include="include\cIGZSndMgr.h" />
     <ClInclude Include="include\cIGZSndSys.h" />
