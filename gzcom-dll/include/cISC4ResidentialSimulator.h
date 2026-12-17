@@ -45,7 +45,7 @@ class cISC4ResidentialSimulator : public cIGZUnknown
 		virtual bool EndSchoolStrike(void) = 0;
 		virtual bool EndHealthStrike(void) = 0;
 
-		virtual float ChanceOfSchoolStrike(void) = 0;
+		virtual SC4Percentage ChanceOfSchoolStrike(void) = 0;
 		virtual float ChanceOfHealthStrike(void) = 0;
 
 		virtual float GetSchoolSystemRating(void) = 0;
@@ -74,9 +74,9 @@ class cISC4ResidentialSimulator : public cIGZUnknown
 		virtual bool EstimateCurrentOccupantCapacity(cISC4Occupant* pOccupant, uint32_t& dwUnknown1, uint32_t& dwUnknown2) = 0;
 
 		virtual int32_t GetCellLifeExpectancy(uint32_t dwCellX, uint32_t dwCellZ) = 0;
-		virtual float GetCellWorkforcePercent (uint32_t dwCellX, uint32_t dwCellZ) = 0;
+		virtual SC4Percentage GetCellWorkforcePercent (uint32_t dwCellX, uint32_t dwCellZ) = 0;
 
-		virtual float GetGlobalWorkforcePercent(void) = 0;
+		virtual SC4Percentage GetGlobalWorkforcePercent(void) = 0;
 		virtual float GetGlobalEQ(void) = 0;
 		virtual float GetGlobalHQ(void) = 0;
 		virtual float GetGlobalLE(void) = 0;

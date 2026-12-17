@@ -66,7 +66,7 @@ class cISC4PoliceSimulator : public cIGZUnknown
 		virtual float GetStationDispatchRadius(cISC4Occupant* pStation) = 0;
 
 		virtual uint32_t GetPoliceStationCount(void) = 0;
-		virtual float GetStationEfficiency(cISC4Occupant* pStation) = 0;
+		virtual SC4Percentage GetStationEfficiency(cISC4Occupant* pStation) = 0;
 
 		virtual uint32_t GetTotalDispatchCount(void) = 0;
 
@@ -81,7 +81,7 @@ class cISC4PoliceSimulator : public cIGZUnknown
 		virtual uint32_t GetArrestCount(void) = 0;
 		virtual uint32_t GetJailCount(void) = 0;
 		virtual uint32_t GetJailCapacity(cISC4Occupant* pJail) = 0;
-		virtual uint32_t GetJailedPercentage(void) = 0;
+		virtual SC4Percentage GetJailedPercentage(void) = 0;
 		virtual int64_t GetJailCurrentUpkeepCost(cISC4Occupant* pJail) = 0;
 
 		virtual bool ProcessMonthlyCrimeStats(void) = 0;

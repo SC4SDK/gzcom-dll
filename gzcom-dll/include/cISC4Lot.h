@@ -150,7 +150,7 @@ class cISC4Lot : public cIGZUnknown
 		virtual cISC4Lot* GetTravelDesignate(void) const = 0;
 		virtual bool SetTravelDesignate(cISC4Lot* pDesignate) = 0;
 
-		virtual float GetOccupancy(void) const = 0;
+		virtual SC4Percentage GetOccupancy(void) const = 0;
 		virtual void GetOccupancyByType(SC4Map<uint32_t, SC4Percentage>& sOccupancies) const = 0;
 
 		virtual float GetTravelJobs(cISC4BuildingOccupant::WealthType eWealthType) const = 0;
