@@ -45,9 +45,9 @@ public:
 	virtual bool GetStationFunding(cISC4Occupant* pStation, int32_t& nFunding, SC4Percentage& sFundingPercent) const = 0;
 	virtual bool SetStationFunding(cISC4Occupant* pStation, SC4Percentage const& sFundingPercent) = 0;
 
-	virtual float GetStationEfficiency() = 0;
+	virtual SC4Percentage GetStationEfficiency(cISC4Occupant* pStation) = 0;
 	virtual bool IsOnStrike() = 0;
-	virtual float GetChanceOfStrike() = 0;
+	virtual SC4Percentage GetChanceOfStrike() = 0;
 	virtual bool BeginStrike(cISC4Occupant* pStation) = 0;
 	virtual bool EndStrike() = 0;
 

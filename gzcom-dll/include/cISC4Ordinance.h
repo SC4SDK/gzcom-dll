@@ -41,7 +41,7 @@ class cISC4Ordinance : public cIGZUnknown
 		virtual cIGZString* GetDescription(void) = 0;
 
 		virtual uint32_t GetYearFirstAvailable(void) = 0;
-		virtual SC4Percentage GetChanceAvailability(void) = 0;
+		virtual SC4Percentage const& GetChanceAvailability(void) = 0;
 
 		virtual int64_t GetEnactmentIncome(void) = 0;
 		virtual int64_t GetRetracmentIncome(void) = 0;

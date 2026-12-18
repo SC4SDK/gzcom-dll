@@ -26,6 +26,7 @@
 class cIGZString;
 class cISC4Advice;
 class cISC4Automaton;
+class SC4Percentage;
 class SC4String;
 
 template <typename T> class SC4List;
@@ -121,7 +122,7 @@ public:
 	virtual uint32_t GetCoverageCellsMin() const = 0;
 	virtual uint32_t GetCoverageCellsMax() const = 0;
 	virtual uint32_t GetCoverageSuccessCount() = 0;
-	virtual float GetCoverageSuccessPct() const = 0;
+	virtual SC4Percentage GetCoverageSuccessPct() const = 0;
 
 	virtual bool GetSuccessAura(float& radius, float& magnitude) const = 0;
 	virtual bool GetSuccessEffectName(SC4String& text) const = 0;

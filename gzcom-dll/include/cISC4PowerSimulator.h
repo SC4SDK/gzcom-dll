@@ -89,8 +89,8 @@ public:
 	virtual int32_t GetStrikeStartDate() = 0;
 	virtual int32_t GetStrikeLength() = 0;
 
-	virtual float GetCurrentPlantEfficiencyPercent(cISC4Occupant* occupant) = 0;
-	virtual float GetCurrentPlantConditionPercent(cISC4Occupant* occupant) = 0;
+	virtual SC4Percentage GetCurrentPlantEfficiencyPercent(cISC4Occupant* occupant) = 0;
+	virtual SC4Percentage GetCurrentPlantConditionPercent(cISC4Occupant* occupant) = 0;
 	virtual SC4Percentage* GetStrikeEfficiencyPercent() = 0;
 	virtual SC4Percentage* GetFundingPercent() = 0;
 
