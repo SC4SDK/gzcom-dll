@@ -27,7 +27,7 @@ The behavior of the *QueryInterface*, *AddRef*, and *Release* methods are docume
 Any non-director class that is added to the game should implement the expected reference counting and cleanup, this
 is typically done by deriving from a base class like [cRZUnknown](https://github.com/SC4SDK/gzcom-dll/blob/master/gzcom-dll/include/cRZUnknown.h) or [cRZBaseSystemService](https://github.com/SC4SDK/gzcom-dll/blob/master/gzcom-dll/include/cRZBaseSystemService.h).
 
-When using **QueryInterface**, the [cRZAutoRefCount]() template can be used to automatically release the interface
+When using **QueryInterface**, the [cRZAutoRefCount](https://github.com/SC4SDK/gzcom-dll/blob/master/gzcom-dll/include/cRZAutoRefCount.h) template can be used to automatically release the interface
 when it goes out of scope.
 
 ```
