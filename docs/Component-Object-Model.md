@@ -33,7 +33,7 @@ when it goes out of scope.
 ```
 cRZAutoRefCount<cIGZLua5> pLua5;
 
-if (otherObject->QueryInterface(GZIID_cIGZLua5, pTarget.AsPPVoid()))
+if (otherObject->QueryInterface(GZIID_cIGZLua5, pLua5.AsPPVoid()))
 {
     // do something with the interface.
 }
