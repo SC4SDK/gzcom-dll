@@ -103,26 +103,26 @@ class cISC4RegionalCity : public cIGZUnknown
 
 		virtual cISC4City::WorldHemisphere GetWorldHemisphere(void) const = 0;
 
-		virtual float GetBudget(void) const = 0;
-		virtual void SetBudget(float fBudget) = 0;
+		virtual double GetBudget(void) const = 0;
+		virtual void SetBudget(double fBudget) = 0;
 
-		virtual float GetIncome(void) const = 0;
-		virtual void SetIncome(float fIncome) = 0;
+		virtual double GetIncome(void) const = 0;
+		virtual void SetIncome(double fIncome) = 0;
 
-		virtual float GetExported(int32_t nCommodity) const = 0;
-		virtual void SetExported(int32_t nCommodity, float fExports) = 0;
+		virtual double GetExported(int32_t nCommodity) const = 0;
+		virtual void SetExported(int32_t nCommodity, double fExports) = 0;
 
-		virtual float GetImported(int32_t nCommodity) const = 0;
-		virtual void SetImported(int32_t nCommodity, float fImports) = 0;
+		virtual double GetImported(int32_t nCommodity) const = 0;
+		virtual void SetImported(int32_t nCommodity, double fImports) = 0;
 
-		virtual float GetProduced(int32_t nCommodity) const = 0;
-		virtual void SetProduced(int32_t nCommodity, float fProduced) = 0;
+		virtual double GetProduced(int32_t nCommodity) const = 0;
+		virtual void SetProduced(int32_t nCommodity, double fProduced) = 0;
 
-		virtual float GetDemanded(int32_t nCommodity) const = 0;
-		virtual void SetDemanded(int32_t nCommodity, float fDemanded) = 0;
+		virtual double GetDemanded(int32_t nCommodity) const = 0;
+		virtual void SetDemanded(int32_t nCommodity, double fDemanded) = 0;
 
-		virtual float GetCostPerUnit(int32_t nCommodity) const = 0;
-		virtual void SetCostPerUnit(int32_t nCommodity, float fCostPerUnit) = 0;
+		virtual double GetCostPerUnit(int32_t nCommodity) const = 0;
+		virtual void SetCostPerUnit(int32_t nCommodity, double fCostPerUnit) = 0;
 
 		virtual float GetCommodityBalance(int32_t nCommodity) const = 0;
 

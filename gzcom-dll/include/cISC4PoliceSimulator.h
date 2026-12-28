@@ -21,6 +21,7 @@
  */
 
 #pragma once
+#include "SC4Percentage.h"
 #include "cIGZUnknown.h"
 
 class cISC4Occupant;
@@ -45,7 +46,7 @@ class cISC4PoliceSimulator : public cIGZUnknown
 		virtual uint32_t GetJailDepartmentBudget(void) = 0;
 
 		virtual bool IsOnStrike(void) = 0;
-		virtual float GetChanceOfStrike(void) = 0;
+		virtual SC4Percentage GetChanceOfStrike(void) = 0;
 
 		virtual bool BeginStrike(cISC4Occupant* pStation) = 0;
 		virtual bool EndStrike(void) = 0;
