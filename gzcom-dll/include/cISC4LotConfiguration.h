@@ -54,7 +54,7 @@ class cISC4LotConfiguration : public cIGZUnknown
 		virtual bool IsCompatibleWithWealthType(cISC4BuildingOccupant::WealthType eType) const = 0;
 		virtual bool IsCompatibleWithPurposeType(cISC4BuildingOccupant::PurposeType eType) const = 0;
 		virtual bool IsCompatibleWithStyleType(uint32_t dwType) const = 0;
-		virtual bool IsCompatibleWithMonopolyPieceUse(void) const = 0;
+		virtual bool IsCompatibleWithMonopolyPieceUse(uint32_t unknown1) const = 0;
 		virtual bool IsDoConstruction(void) const = 0;
 
 		virtual bool GetRequiredRoads(SC4Vector<bool>& sRequiredVector) const = 0;

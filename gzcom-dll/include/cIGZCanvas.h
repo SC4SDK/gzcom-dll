@@ -20,6 +20,7 @@
  */
 
 #pragma once
+#include "cRZRect.h"
 #include "cIGZUnknown.h"
 
 class cIGZString;
@@ -45,7 +46,7 @@ public:
 	virtual bool Restore() = 0;
 
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom) = 0;
-	virtual SC4Rect<int32_t>* GetArea() = 0;
+	virtual cRZRect GetArea() = 0;
 
 	virtual void ShowWindow() = 0;
 	virtual void HideWindow() = 0;
