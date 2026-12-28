@@ -52,10 +52,10 @@ public:
 
 	virtual bool GetSound(cIGZString& fileName, uint32_t unknown2, cIGZVariant* unknown3, uint32_t riid, void** ppvObj) = 0;
 	virtual bool GetSound(uint32_t id, uint32_t unknown2, cIGZVariant* unknown3, uint32_t riid, void** ppvObj) = 0;
-	virtual bool SndAutoPlay(uint32_t unknown1) = 0;
 	virtual bool SndAutoPlay(uint32_t unknown1, int32_t volume) = 0;
-	virtual bool SystemSndAutoPlay(uint32_t unknown1) = 0;
+	virtual bool SndAutoPlay(uint32_t unknown1) = 0;
 	virtual bool SystemSndAutoPlay(uint32_t unknown1, int32_t volume) = 0;
+	virtual bool SystemSndAutoPlay(uint32_t unknown1) = 0;
 	virtual bool AddSndToAutoPlayList(cIGZSnd* unknown1) = 0;
 
 	virtual bool GetSndDataSource(uint32_t unknown1, uint32_t unknown2, cIGZVariant* unknown3, uint32_t riid, void** ppvObj) = 0;

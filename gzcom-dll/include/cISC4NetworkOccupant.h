@@ -116,13 +116,13 @@ public:
 	virtual void SetPathIDOverride(uint32_t unknown1) = 0;
 	virtual uint32_t GetPathIDOverride() = 0;
 
-	virtual void AddPathConnection(uint32_t pathType, uint8_t unknown2, uint8_t unknown3) = 0;
 	virtual bool PathConnectionExists(uint32_t pathType, uint8_t unknown2, uint8_t unknown3) = 0;
+	virtual void AddPathConnection(uint32_t pathType, uint8_t unknown2, uint8_t unknown3) = 0;
 
 	virtual bool IsIntersection() const = 0;
 
 	virtual float GetAltitude(float unknown1, float unknown2) const = 0; // Not sure if the return value is double or float
-	virtual float GetNormal(float unknown1, float unknown2) const = 0;
+	virtual cS3DVector3 GetNormal(float unknown1, float unknown2) const = 0;
 	virtual void SetTranslucency(bool unknown1, uint8_t unknown2) = 0;
 	virtual void GetOccupiedCell(uint32_t& unknown1, uint32_t& unknown2) = 0;
 

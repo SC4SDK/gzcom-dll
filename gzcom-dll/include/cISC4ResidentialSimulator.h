@@ -46,10 +46,10 @@ class cISC4ResidentialSimulator : public cIGZUnknown
 		virtual bool EndHealthStrike(void) = 0;
 
 		virtual SC4Percentage ChanceOfSchoolStrike(void) = 0;
-		virtual float ChanceOfHealthStrike(void) = 0;
+		virtual SC4Percentage ChanceOfHealthStrike(void) = 0;
 
-		virtual float GetSchoolSystemRating(void) = 0;
-		virtual float GetHealthSystemRating(void) = 0;
+		virtual SC4Percentage GetSchoolSystemRating(void) = 0;
+		virtual SC4Percentage GetHealthSystemRating(void) = 0;
 
 		virtual bool GetSchoolSystemTotals(intptr_t tQueryData, SC4Vector<uint32_t>* requiredOccupantGroups = nullptr) = 0;
 		virtual bool GetHospitalSystemTotals(intptr_t tQueryData, SC4Vector<uint32_t>* requiredOccupantGroups = nullptr) = 0;
