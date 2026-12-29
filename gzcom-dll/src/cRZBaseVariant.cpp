@@ -465,7 +465,7 @@ bool cRZBaseVariant::CreateCopy(cIGZVariant** value) const
 	return true;
 }
 
-bool cRZBaseVariant::CanGetVal() const
+bool cRZBaseVariant::CanGetVal(uint32_t) const
 {
 	return type != cIGZVariant::Type::Empty;
 }
@@ -864,19 +864,11 @@ void cRZBaseVariant::SetValVoid(void const* value, uint32_t length)
 	}
 }
 
-bool cRZBaseVariant::GetValUnknown(cIGZUnknown** outValue)
+bool cRZBaseVariant::GetValUnknown(uint32_t riid, void** outValue)
 {
-	if (type == cIGZVariant::Type::IGZUnknown)
+	if (type == cIGZVariant::Type::IGZUnknown && data.IGZUnknown)
 	{
-		cIGZUnknown* gzUnknown = data.IGZUnknown;
-
-		*outValue = gzUnknown;
-
-		if (gzUnknown)
-		{
-			gzUnknown->AddRef();
-		}
-		return true;
+		return data.IGZUnknown->QueryInterface(riid, outValue);
 	}
 
 	return false;

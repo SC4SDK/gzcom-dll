@@ -63,7 +63,7 @@ public:
 	bool Erase();
 	bool CopyFrom(cIGZVariant const& value);
 	bool CreateCopy(cIGZVariant** value) const;
-	bool CanGetVal() const;
+	bool CanGetVal(uint32_t type) const;
 
 	bool GetValBool(bool& value) const;
 	bool GetValBool() const;
@@ -132,7 +132,7 @@ public:
 	bool GetValVoid(void* value, uint32_t& length) const;
 	void SetValVoid(void const* value, uint32_t length);
 
-	bool GetValUnknown(cIGZUnknown** outValue);
+	bool GetValUnknown(uint32_t riid, void** outValue);
 	cIGZUnknown* GetValUnknown();
 	void SetValUnknown(cIGZUnknown* value);
 
