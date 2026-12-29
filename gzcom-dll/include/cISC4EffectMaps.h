@@ -20,6 +20,7 @@
  */
 
 #pragma once
+#include "cS3DVector3.h"
 #include "cIGZUnknown.h"
 
 template <typename T> class SC4Rect;
@@ -33,7 +34,7 @@ public:
 
 	virtual float MapLerpedHeight(uint32_t unknown1, float unknown2, float unknown3) = 0;
 	virtual float MapVertexHeight(uint32_t unknown1, uint32_t unknown2, uint32_t unknown3) = 0;
-	virtual uint32_t MapLerpedNormal(float unknown2, float unknown3) = 0;
+	virtual cS3DVector3 MapLerpedNormal(uint32_t unknown1, float unknown2, float unknown3) = 0;
 
 	virtual void AddRectToMap(uint32_t unknown1, SC4Rect<int32_t> const& unknown2, float unknown3, uint32_t unknown4) = 0;
 };

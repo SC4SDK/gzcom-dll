@@ -103,7 +103,7 @@ public:
 	virtual void StartFlood() = 0;
 	virtual bool ApplyBrush(uint32_t unknown1, tBrushParameters& unknown2) = 0;
 	virtual bool GetBrushExemplarID(eBrushTypes type, uint32_t& unknown2) = 0;
-	virtual void BeginBrushScrub(uint32_t unknown1) = 0;
+	virtual void BeginBrushScrub(uint32_t unknown1, uint32_t unknown2) = 0;
 	virtual void EndBrushScrub(uint32_t unknown1, uint32_t unknown2) = 0;
 	virtual float BrushRadius(uint32_t unknown1) const = 0;
 	virtual int64_t GetCostPerBrushApplication(uint32_t unknown1) = 0;

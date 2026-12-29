@@ -66,7 +66,7 @@ class cISC4LotDeveloper : public cIGZUnknown
 
 		virtual bool GetOccupantCellCoverage(cISC4Occupant* pOccupant, SC4Rect<int32_t>& sCoverage) = 0;
 
-		virtual bool IsAreaDeveloped(void) = 0;
+		virtual bool IsAreaDeveloped(SC4Rect<int32_t> const& area) = 0;
 		virtual bool IsLotDeveloped(cISC4Lot* pLot) = 0;
 		virtual bool IsAreaFlat(SC4Rect<int32_t> const& sBounds, bool) = 0;
 		virtual bool IsLotFlat(cISC4Lot* pLot, bool) = 0;

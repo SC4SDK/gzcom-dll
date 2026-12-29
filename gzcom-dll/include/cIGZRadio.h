@@ -62,7 +62,7 @@ class cIGZRadio : public cIGZUnknown
 		virtual bool Mute(bool bToggle) = 0;
 
 		virtual int32_t GetOption(int32_t nRadioOption) = 0;
-		virtual bool SetOption(int32_t nRadioOption) = 0;
+		virtual bool SetOption(bool bValue, int32_t nRadioOption) = 0;
 
 		virtual bool GetRadioDirectory(cIGZString& sPath) = 0;
 		virtual bool SetRadioDirectory(cIGZString const& sPath) = 0;

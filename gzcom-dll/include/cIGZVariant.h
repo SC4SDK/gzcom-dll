@@ -74,7 +74,7 @@ public:
 	virtual bool Erase() = 0;
 	virtual bool CopyFrom(cIGZVariant const& value) = 0;
 	virtual bool CreateCopy(cIGZVariant** value) const = 0;
-	virtual bool CanGetVal() const = 0;
+	virtual bool CanGetVal(uint32_t type) const = 0;
 
 	virtual bool GetValBool(bool& value) const = 0;
 	virtual bool GetValBool() const = 0;
@@ -143,7 +143,7 @@ public:
 	virtual bool GetValVoid(void* value, uint32_t& length) const = 0;
 	virtual void SetValVoid(void const* value, uint32_t length) = 0;
 
-	virtual bool GetValUnknown(cIGZUnknown** outValue) = 0;
+	virtual bool GetValUnknown(uint32_t riid, void** outValue) = 0;
 	virtual cIGZUnknown* GetValUnknown() = 0;
 	virtual void SetValUnknown(cIGZUnknown* value) = 0;
 
