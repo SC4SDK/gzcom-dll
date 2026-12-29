@@ -58,7 +58,7 @@ public:
 	virtual bool IsStationOnStrike(cISC4Occupant* pStation) = 0;
 
 	virtual float GetAverageCoverage() = 0;
-	virtual float GetPercentCoverage() = 0;
+	virtual float const& GetPercentCoverage() = 0;
 	virtual bool GetOccupantCoverage(cISC4Occupant* pStation, SC4Percentage const& sPercentage, float& fRadiusX, float& fRadiusZ) = 0;
 
 	virtual int32_t GetFireStations(SC4List<cISC4Occupant*>& list) = 0;

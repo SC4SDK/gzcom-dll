@@ -47,7 +47,7 @@ class cISC4RegionalCity : public cIGZUnknown
 		virtual int32_t GetPopulation(void) const = 0;
 		virtual int32_t GetCommercialJobs(void) const = 0;
 		virtual int32_t GetIndustrialJobs(void) const = 0;
-		virtual float GetWorkforcePercentage(void) const = 0;
+		virtual float const& GetWorkforcePercentage(void) const = 0;
 
 		virtual int8_t GetMayorRating(void) const = 0;
 		virtual cISC4City::DifficultyLevel GetDifficultyLevel(void) const = 0;
