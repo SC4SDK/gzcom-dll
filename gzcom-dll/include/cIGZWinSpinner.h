@@ -104,10 +104,15 @@ public:
 	virtual bool SetFontStyle(uint32_t style) = 0;
 	virtual bool GetFontStyle(uint32_t& style) = 0;
 
-	virtual bool SetFontColor(tFontColorIdx index, cRZColor color) = 0;
+	// MSVC puts every virtual overload of a name at the vtable slot of the first one
+	// declared, in REVERSE declaration order. Game slots:
+	// 22 SetFontColor(tFontColorIdx, cRZColor), 23 SetFontColor(tFontColorIdx, uint32_t).
 	virtual bool SetFontColor(tFontColorIdx index, uint32_t color) = 0;
-	virtual bool GetFontColor(tFontColorIdx index, cRZColor& color) = 0;
+	virtual bool SetFontColor(tFontColorIdx index, cRZColor color) = 0;
+	// Game slots: 24 GetFontColor(tFontColorIdx, cRZColor&),
+	// 25 GetFontColor(tFontColorIdx, uint32_t&).
 	virtual bool GetFontColor(tFontColorIdx index, uint32_t& color) = 0;
+	virtual bool GetFontColor(tFontColorIdx index, cRZColor& color) = 0;
 	virtual bool ClearFontColor(tFontColorIdx index) = 0;
 
 	virtual bool SetTextAlignment(tTextAlignment value) = 0;

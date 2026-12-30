@@ -86,8 +86,11 @@ public:
 	virtual bool ClearFontColor(ColorIndex index) = 0;
 	virtual void SetCaretColor(uint32_t color) = 0;
 	virtual bool GetCaretColor(uint32_t& param_1) const = 0;
-	virtual bool SetFillColor(cRZColor color) = 0;
+	// MSVC puts every virtual overload of a name at the vtable slot of the first one
+	// declared, in REVERSE declaration order. Game slots:
+	// 20 SetFillColor(cRZColor), 21 SetFillColor(uint32_t).
 	virtual void SetFillColor(uint32_t color) = 0;
+	virtual bool SetFillColor(cRZColor color) = 0;
 	virtual uint32_t GetHighlightFillColor() = 0;
 	virtual void SetHighlightFillColor(uint32_t color) = 0;
 	virtual void GetBackgroundImage(cIGZBuffer*& buffer, bool& param_2) = 0;
