@@ -58,7 +58,7 @@ class cISC4PoliceSimulator : public cIGZUnknown
 		virtual bool IsStationOnStrike(cISC4Occupant* pStation) = 0;
 
 		virtual float GetAverageCoverage(void) = 0;
-		virtual float GetPercentCoverage(void) = 0;
+		virtual float const& GetPercentCoverage(void) = 0;
 		virtual bool GetOccupantCoverage(cISC4Occupant* pStation, SC4Percentage const& sPercentage, float& fRadiusX, float& fRadiusZ) = 0;
 
 		virtual bool GetPoliceStations(SC4List<cISC4Occupant*>& sList) = 0;
