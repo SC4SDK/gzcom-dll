@@ -49,9 +49,13 @@ public:
 	virtual void SetDefaultFontAntialiasing(cIGZFont::AntialiasingMode mode) = 0;
 	virtual void SetDefaultUnantialiasedSizeRange(int32_t min, int32_t max, cIGZString const* fontName) = 0;
 
-	virtual cIGZFont* FontAcquire(int32_t unknown1, uint32_t size, cIGZFont::Style style, uint32_t unknown4, bool addToCache) = 0;
-	virtual cIGZFont* FontAcquire(cIGZString const& name, uint32_t size, cIGZFont::Style style, bool addToCache) = 0;
+	// MSVC puts every virtual overload of a name at the vtable slot of the first one
+	// declared, in REVERSE declaration order. Game slots:
+	// 9 FontAcquire(int32_t, ...), 10 FontAcquire(cIGZString const&, uint32_t, ...),
+	// 11 FontAcquire(cIGZString const&, int32_t, ...).
 	virtual cIGZFont* FontAcquire(cIGZString const& name, int32_t unknown2, uint32_t size, cIGZFont::Style style, bool addToCache) = 0;
+	virtual cIGZFont* FontAcquire(cIGZString const& name, uint32_t size, cIGZFont::Style style, bool addToCache) = 0;
+	virtual cIGZFont* FontAcquire(int32_t unknown1, uint32_t size, cIGZFont::Style style, uint32_t unknown4, bool addToCache) = 0;
 	virtual int32_t FontRelease(cIGZFont* pFont) = 0;
 
 	// MSVC puts every virtual overload of a name at the vtable slot of the first

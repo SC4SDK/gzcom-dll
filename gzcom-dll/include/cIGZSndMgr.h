@@ -45,13 +45,17 @@ public:
 	virtual bool GetDefaultSndDataSourcePlayer3DClassId(uint32_t& classId) = 0;
 
 	virtual void RegisterSnd(cIGZSnd* pSnd, uint32_t id) = 0;
-	virtual void UnregisterSnd(uint32_t id) = 0;
+	// MSVC puts every virtual overload of a name at the vtable slot of the first one
+	// declared, in REVERSE declaration order. Game slots:
+	// 13 UnregisterSnd(uint32_t), 14 UnregisterSnd(cIGZSnd*).
 	virtual void UnregisterSnd(cIGZSnd* pSnd) = 0;
+	virtual void UnregisterSnd(uint32_t id) = 0;
 	virtual bool RegisterSndCreator(cIGZSoundCreator* pCreator) = 0;
 	virtual bool RemoveSndCreator(cIGZSoundCreator* pCreator) = 0;
 
-	virtual bool GetSound(cIGZString& fileName, uint32_t unknown2, cIGZVariant* unknown3, uint32_t riid, void** ppvObj) = 0;
+	// Game slots: 17 GetSound(cIGZString&, ...), 18 GetSound(uint32_t, ...).
 	virtual bool GetSound(uint32_t id, uint32_t unknown2, cIGZVariant* unknown3, uint32_t riid, void** ppvObj) = 0;
+	virtual bool GetSound(cIGZString& fileName, uint32_t unknown2, cIGZVariant* unknown3, uint32_t riid, void** ppvObj) = 0;
 	virtual bool SndAutoPlay(uint32_t unknown1, int32_t volume) = 0;
 	virtual bool SndAutoPlay(uint32_t unknown1) = 0;
 	virtual bool SystemSndAutoPlay(uint32_t unknown1, int32_t volume) = 0;
@@ -60,11 +64,15 @@ public:
 
 	virtual bool GetSndDataSource(uint32_t unknown1, uint32_t unknown2, cIGZVariant* unknown3, uint32_t riid, void** ppvObj) = 0;
 	virtual bool RegisterSndDataSourceCreator(cIGZSndDataSourceCreator* pCreator, uint32_t id) = 0;
-	virtual bool RemoveSndDataSourceCreator(uint32_t id) = 0;
+	// Game slots: 26 RemoveSndDataSourceCreator(uint32_t),
+	// 27 RemoveSndDataSourceCreator(cIGZSndDataSourceCreator*).
 	virtual bool RemoveSndDataSourceCreator(cIGZSndDataSourceCreator* pCreator) = 0;
+	virtual bool RemoveSndDataSourceCreator(uint32_t id) = 0;
 	virtual bool GetSndDataSourceCreator(uint32_t id, uint32_t riid, void** ppvObj) = 0;
 
 	virtual void RegisterSndDataSource(cIGZSndDataSource* pSndDataSource, uint32_t id) = 0;
-	virtual void UnregisterSndDataSource(uint32_t id) = 0;
+	// Game slots: 30 UnregisterSndDataSource(uint32_t),
+	// 31 UnregisterSndDataSource(cIGZSndDataSource*).
 	virtual void UnregisterSndDataSource(cIGZSndDataSource* pSndDataSource) = 0;
+	virtual void UnregisterSndDataSource(uint32_t id) = 0;
 };
